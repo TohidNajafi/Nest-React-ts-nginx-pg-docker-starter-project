@@ -1,0 +1,23 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      target: prod
+    env_file:
+      - ./backend/.env
+    expose:
+      - "3000"
+    restart: unless-stopped
+
+  webapp:
+    build:
+      context: ./webapp
+      dockerfile: Dockerfile
+      target: prod
+    env_file:
+      - ./webapp/.env
+    expose:
+      - "80"
+    restart: unless-stopped
+
